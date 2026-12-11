@@ -12,3 +12,8 @@ create table if not exists public.decks (
 -- which bypasses RLS. Enabling RLS with no policies blocks the public
 -- (anon/publishable) key from reading or writing this table.
 alter table public.decks enable row level security;
+
+-- The secret key connects as service_role. New Supabase projects don't
+-- grant API roles access to new tables automatically, so grant only what
+-- the app uses.
+grant select, insert on table public.decks to service_role;
