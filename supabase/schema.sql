@@ -17,3 +17,17 @@ alter table public.decks enable row level security;
 -- grant API roles access to new tables automatically, so grant only what
 -- the app uses.
 grant select, insert on table public.decks to service_role;
+
+create table if not exists public.cards (
+  id uuid primary key default gen_random_uuid(),
+  deck_id uuid not null references public.decks(id) on delete cascade,
+  -- 200 must match CARD_TEXT_MAX in src/lib/cards/validateCard.ts
+  front text not null check (char_length(front) between 1 and 200),
+  back text not null check (char_length(back) between 1 and 200),
+  box int not null default 1 check (box between 1 and 5),
+  created_at timestamptz not null default now()
+);
+
+alter table public.cards enable row level security;
+
+grant select, insert on table public.cards to service_role;
