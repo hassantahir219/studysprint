@@ -27,25 +27,25 @@ describe("validateDeck", () => {
     });
   });
 
-  it("accepts a name of exactly 100 characters", () => {
-    const name = "a".repeat(100);
+  it("accepts a name of exactly 80 characters", () => {
+    const name = "a".repeat(80);
     expect(validateDeck({ name })).toEqual({ ok: true, value: { name } });
   });
 
-  it("rejects a name longer than 100 characters", () => {
-    expect(validateDeck({ name: "a".repeat(101) })).toEqual({
+  it("rejects a name longer than 80 characters", () => {
+    expect(validateDeck({ name: "a".repeat(81) })).toEqual({
       ok: false,
-      error: "Deck name must be 100 characters or fewer.",
+      error: "Deck name must be 80 characters or fewer.",
     });
   });
 
   it("counts an emoji as one character", () => {
-    const name = "🦊".repeat(100);
+    const name = "🦊".repeat(80);
     expect(validateDeck({ name })).toEqual({ ok: true, value: { name } });
   });
 
   it("applies the length limit after trimming", () => {
-    const name = "a".repeat(100);
+    const name = "a".repeat(80);
     expect(validateDeck({ name: `  ${name}  ` })).toEqual({
       ok: true,
       value: { name },

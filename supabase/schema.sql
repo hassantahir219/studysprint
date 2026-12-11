@@ -3,8 +3,8 @@
 
 create table if not exists public.decks (
   id uuid primary key default gen_random_uuid(),
-  -- 100 must match DECK_NAME_MAX in src/lib/decks/validateDeck.ts
-  name text not null check (char_length(name) between 1 and 100),
+  -- 80 must match DECK_NAME_MAX in src/lib/decks/validateDeck.ts
+  name text not null check (char_length(name) between 1 and 80),
   created_at timestamptz not null default now()
 );
 

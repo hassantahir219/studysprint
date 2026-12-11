@@ -9,6 +9,6 @@
 - [ ] Project scaffolded; `npm run dev`, `npm test`, `npm run lint`, `npm run build` all work
 - [ ] `decks` table exists (id, name, created_at); schema checked into the repo as SQL
 - [ ] Supabase is only accessed from server code; the secret key never reaches a client component
-- [ ] `validateDeck` is a pure function, written test-first: name is trimmed, required, max 100 characters
+- [ ] `validateDeck` is a pure function, written test-first: name is trimmed, required, max 80 characters
 - [ ] Home page lists decks (newest or oldest first, consistently) with a create-deck form
 - [ ] Creating a deck validates on the server; invalid input shows an error message and creates nothing

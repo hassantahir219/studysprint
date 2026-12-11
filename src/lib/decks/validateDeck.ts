@@ -1,5 +1,5 @@
 /** Keep in sync with the CHECK on decks.name in supabase/schema.sql. */
-export const DECK_NAME_MAX = 100;
+export const DECK_NAME_MAX = 80;
 
 export type DeckInput = { name: string };
 

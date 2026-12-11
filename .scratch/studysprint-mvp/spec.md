@@ -20,7 +20,7 @@ Students preparing for exams need a quick way to drill facts (vocabulary, capita
 **Decks**
 - Creating a deck named `Spanish verbs` adds it to the list on the home page, and it is still there after a reload.
 - Creating a deck with an empty or whitespace-only name shows "Deck name is required." and saves nothing.
-- Creating a deck with a 101-character name shows "Deck name must be 100 characters or fewer." and saves nothing.
+- Creating a deck with an 81-character name shows "Deck name must be 80 characters or fewer." and saves nothing.
 - Surrounding spaces are trimmed: `  Spanish verbs  ` is saved as `Spanish verbs`.
 
 **Cards**
@@ -55,7 +55,7 @@ Students preparing for exams need a quick way to drill facts (vocabulary, capita
 | Column | Type | Rules |
 |---|---|---|
 | id | uuid | primary key, `gen_random_uuid()` |
-| name | text | not null, 1–100 characters |
+| name | text | not null, 1–80 characters |
 | created_at | timestamptz | not null, default `now()` |
 
 **cards**
@@ -75,7 +75,7 @@ Row level security is on for both tables with no policies. Only server code, usi
 
 All automated tests go through pure functions with no database or React:
 
-- `validateDeck(input)`: trims the name; required; max 100 characters.
+- `validateDeck(input)`: trims the name; required; max 80 characters.
 - `validateCard(input)`: trims front and back; each required; max 200 characters.
 - `nextBox(box, correct)`: the Leitner move above.
 - `studyOrder(cards)`: the session order above; does not mutate its input.
@@ -103,4 +103,4 @@ Server actions stay thin: validate, then read or write Supabase. They are checke
 | 3 | What can users do with decks and cards? | Create **and delete** both, no editing | **Changed: create only.** Delete moves to stretch goals. The assignment requires cutting delete for a 2-hour build, and every delete adds a button, a server action and a cascade to verify, for a feature that isn't needed to create, add and study. |
 | 4 | Who sees the data without login? | One shared workspace | Accepted |
 | 5 | How much progress is shown? | Box number on each card only | Accepted |
-| — | Deck name limit | Required, max 100 characters | Accepted (default) |
+| — | Deck name limit | Required, max 100 characters | Changed to 80 to match the assignment's database schema; the app allowed 81–100 and the database rejected them |
