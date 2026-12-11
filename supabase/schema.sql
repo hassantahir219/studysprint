@@ -30,4 +30,4 @@ create table if not exists public.cards (
 
 alter table public.cards enable row level security;
 
-grant select, insert on table public.cards to service_role;
+grant select, insert, update on table public.cards to service_role;

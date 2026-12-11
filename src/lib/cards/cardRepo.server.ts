@@ -1,5 +1,6 @@
 import "server-only";
 import { getSupabase } from "@/lib/supabase.server";
+import type { GradeRepo } from "@/lib/study/gradeCard";
 import type { Card, CardRepo } from "./types";
 
 const CARD_COLUMNS = "id, deck_id, front, back, box, created_at";
@@ -15,6 +16,25 @@ export async function listCards(deckId: string): Promise<Card[]> {
   if (error) throw new Error(`Failed to load cards: ${error.message}`);
   return data;
 }
+
+export const supabaseGradeRepo: GradeRepo = {
+  async getBox(cardId) {
+    const { data, error } = await getSupabase()
+      .from("cards")
+      .select("box")
+      .eq("id", cardId)
+      .maybeSingle();
+    if (error) throw new Error(`Failed to load card: ${error.message}`);
+    return data?.box ?? null;
+  },
+  async setBox(cardId, box) {
+    const { error } = await getSupabase()
+      .from("cards")
+      .update({ box })
+      .eq("id", cardId);
+    if (error) throw new Error(`Failed to save box: ${error.message}`);
+  },
+};
 
 export const supabaseCardRepo: CardRepo = {
   async insertCard(deckId, { front, back }) {
